@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Knock off when the job is done</title>
 <meta name="claude:search" content="A pitch page for an order book app made for small workshops and suppliers. It shows a desk of dockets clearing into a phone, a working business screen with email, jobs, finance and upkeep, times one order done on paper against one done on the phone, compares the same day for a boss and a worker, works out the hours in a year, and has a working demo that reads a pasted order message. Names and amounts are samples.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Reenie+Beanie&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="page.css"></head><body>
+<link rel="stylesheet" href="week.css"><link rel="stylesheet" href="page.css"></head><body>
 <header class="hero" id="top">
   <div class="film"><picture><source id="sv" media="(max-aspect-ratio:4/5)" srcset="night-v.jpg"><img id="still" src="night.jpg" alt="A workshop desk at ten past nine at night, covered in dockets and unpaid invoices"></picture><video id="vid" muted playsinline preload="auto" aria-hidden="true"></video></div>
   <div class="heroin">
@@ -18,9 +17,16 @@
   <div class="herofoot"><div class="ab" role="group" aria-label="See the desk"><button data-t="n" aria-pressed="true">9:10 pm, on paper</button><button data-t="d" aria-pressed="false">5:05 pm, on the phone</button></div><small>Visualisation</small></div>
 </header>
 <main>
+<div class="full" id="full">
+<section class="fp f1"><img id="f1" alt=""><div class="ft"><h2 id="l1"></h2><p id="p1"></p><small>Mood photo, sample booking</small></div><div class="fx" id="x1"></div></section>
+<section class="fp f2"><div class="ft"><h2 id="l2"></h2><p>Your own Outlook, linked up. It reads what they want. You tap once.</p><small>Sample data</small></div><div class="fx" id="x2"></div></section>
+<section class="fp f3"><div class="ft"><h2 id="l3"></h2><p id="p3"></p><small>Sample data</small></div><div class="fx" id="x3"></div></section>
+<section class="fp f4"><div class="ft"><h2>The reminder is already written.</h2><p>Read it. Tap send. It goes from your own number.</p><small>Sample data</small></div><div class="fx" id="x4"></div></section>
+<section class="fp f5"><div class="ft"><h2>See who still owes you.</h2><p>To the dollar, with the GST already worked out.</p><small>Sample data</small></div><div class="fx" id="x5"></div></section>
+</div>
 <section class="crm" id="crm">
   <div class="in"><div class="top2"><h2>Your whole business<br>on one screen</h2><p>Emails, jobs, money and upkeep in one place, on the computer and on your phone. This one works. Click anything.</p></div>
-  <div class="tour" role="group" aria-label="Jump to a part"><button data-g="mail">Turn an email into a job</button><button data-g="money">See who owes you</button><button data-g="jobs">Move a job along</button><button data-g="up">Check the rego</button></div>
+  <div class="tour" role="group" aria-label="Jump to a part"><button data-g="mail">Turn an email into a job</button><button data-g="cal">See the week</button><button data-g="money">See who owes you</button><button data-g="jobs">Move a job along</button><button data-g="up">Check the rego</button></div>
   <div class="stage"><iframe id="crmf" src="crm.html" title="Working sample of the business screen"></iframe>
   <div class="lock" aria-hidden="true"><b id="lt">5:05</b><span id="ld"></span><div id="nt"></div></div></div>
   <ul class="ties"><li><b>Outlook</b>We link your own inbox during setup, with your sign in. Your address stays the same.</li><li><b>Finance</b>What came in, what is owed, the GST inside it, and a list your accountant can use.</li><li><b>Upkeep</b>Rego, insurance and machine services show up before they run out.</li><li><b>Looked after</b>Updates, backups and fixes are our job. You just use it.</li></ul></div>
