@@ -1,0 +1,52 @@
+/* How the whole site moves. Every timing on the site comes from here.
+   swing: a hinged door, heavy to start. close: a soft close, landing on an exact fit. run: a drawer runner. lamp: light only. */
+:root{--swing:cubic-bezier(.45,.02,.16,1);--close:cubic-bezier(.22,.8,.16,1);--run:cubic-bezier(.2,.8,.2,1);--lamp:cubic-bezier(.3,0,.2,1);
+--t-touch:180ms;--t-run:420ms;--t-door:700ms;--t-wall:1400ms;--t-lamp:600ms;--beat:120ms}
+@supports (transition-timing-function:linear(0,1)){:root{--close:linear(0,.22 12%,.52 28%,.78 46%,.91 60%,.962 72%,.988 85%,1)}}
+
+/* 1. the hero: lights on, then the doors are hung */
+.night{position:absolute;inset:0;background:radial-gradient(120% 100% at 18% 40%,rgba(12,7,3,.25),rgba(12,7,3,.72));opacity:0;pointer-events:none}
+.glow{position:absolute;left:0;top:0;width:44vmax;height:44vmax;margin:-22vmax 0 0 -22vmax;background:radial-gradient(closest-side,rgba(255,214,160,.14),transparent);opacity:0;pointer-events:none;transition:opacity var(--t-lamp) var(--lamp)}.glow.lit{opacity:1}
+.seen .hero .ink{color:transparent}
+@media (prefers-reduced-motion:no-preference){
+html:not(.seen) .hero .night{opacity:1}html:not(.seen) .hero .plate,html:not(.seen) .hero .cut,html:not(.seen) .hero .door{opacity:0}html:not(.seen) .hero .cream{clip-path:inset(-20% 100% -20% 0)}
+html:not(.seen) .go .night{animation:out var(--t-lamp) var(--beat) var(--lamp) forwards}
+.go .door.l{animation:hangl var(--t-door) var(--d) var(--close) forwards}.go .door.r{animation:hangr var(--t-door) var(--d) var(--close) forwards}
+html:not(.seen) .go .ink{animation:off 900ms 650ms linear forwards}html:not(.seen) .go .cream{animation:onn 900ms 650ms linear forwards}
+html:not(.seen) .go .plate{animation:in 1ms 2000ms linear forwards}html:not(.seen) .go .cut{animation:in var(--t-touch) 2000ms var(--lamp) forwards}
+html:not(.seen) .go .sun{animation:sun var(--t-wall) 2000ms linear}}
+@keyframes hangl{from{opacity:1;transform:rotateY(-72deg)}to{opacity:1;transform:none}}@keyframes hangr{from{opacity:1;transform:rotateY(72deg)}to{opacity:1;transform:none}}
+@keyframes off{to{clip-path:inset(-20% 0 -20% 100%)}}@keyframes onn{to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes sun{0%{opacity:0;transform:translateX(-34%)}25%,75%{opacity:1}100%{opacity:0;transform:translateX(38%)}}@keyframes in{to{opacity:1}}@keyframes out{to{opacity:0}}
+
+/* 2. match cut: the photo you picked is carried into its own page */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.top{view-transition-name:bar}.hours.in{view-transition-name:strip}.rh .look{view-transition-name:room-photo}.leaving .top,.leaving .hours.in,.leaving .rh .look{view-transition-name:none}
+::view-transition-group(*){animation-duration:var(--t-door);animation-timing-function:var(--close)}
+/* same photograph on both pages. The new one sits on top; the old one only shows until the new one has loaded */
+::view-transition-old(room-photo),::view-transition-new(room-photo){width:100%;height:100%;object-fit:cover;overflow:clip;animation:none;mix-blend-mode:normal}.cut-in .rh .look{background:none}
+::view-transition-old(strip){animation-duration:var(--t-touch)}::view-transition-new(strip){animation-duration:var(--t-run);animation-delay:var(--t-run);animation-fill-mode:both}
+::view-transition-old(root){animation-duration:var(--t-touch)}::view-transition-new(root){animation-duration:var(--t-run);animation-delay:var(--beat);animation-fill-mode:both}
+.cut-in .rt h1{animation:rise var(--t-door) var(--beat) var(--close) both}@keyframes rise{from{transform:translateY(22%)}to{transform:none}}
+
+/* 3. the menu: two doors that meet */
+@media (prefers-reduced-motion:no-preference){
+#menu[open] .ml{animation:fromleft var(--t-door) var(--close) both}#menu[open] .pv{animation:fromright var(--t-door) var(--close) both}
+#menu.out .ml{animation:toleft var(--t-run) var(--run) both}#menu.out .pv{animation:toright var(--t-run) var(--run) both}
+.pv::before{content:"";position:absolute;z-index:3;inset:0 auto 0 0;width:2px;background:var(--brass);animation:out var(--t-lamp) var(--t-door) var(--lamp) both}}
+@keyframes fromleft{from{transform:translateX(-100%)}}@keyframes fromright{from{transform:translateX(100%)}}@keyframes toleft{to{transform:translateX(-100%)}}@keyframes toright{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){#menu::backdrop{background:var(--ink)}}
+
+/* 4. one wipe for every change of front: see wipe() in common.js */
+.edge{position:absolute;z-index:3;left:0;top:0;bottom:0;width:10%;background:linear-gradient(90deg,transparent,rgba(255,226,180,.3),transparent);pointer-events:none}
+.sh-b figure{overflow:hidden}.over{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* 5. the light inside comes on as the doors pass it */
+.led{position:absolute;background:rgba(14,7,3,.78);opacity:1;pointer-events:none;transition:opacity var(--t-run) var(--lamp)}.led.lit{opacity:0;transition:opacity var(--t-lamp) var(--t-door) var(--lamp)}
+@media (prefers-reduced-motion:reduce){.led,.glow,.night{display:none}*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 6. the close-up slides out of the dot like a drawer */
+.card{animation:slide-r var(--t-run) var(--run)}.card[data-side=l]{animation-name:slide-l}.card img{animation:settle var(--t-door) var(--close)}
+.card.bye{animation:slide-r var(--t-touch) var(--run) reverse both;pointer-events:none}.card.bye[data-side=l]{animation-name:slide-l}
+@keyframes slide-r{from{clip-path:inset(-70px 100% -70px 0)}to{clip-path:inset(-70px -70px -70px 0)}}@keyframes slide-l{from{clip-path:inset(-70px 0 -70px 100%)}to{clip-path:inset(-70px 0 -70px -70px)}}@keyframes slide-d{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}@keyframes settle{from{transform:scale(1.06)}}
+@media (max-width:900px){.card{scroll-margin-bottom:84px}}.card{overflow:clip}@container (max-width:600px){.card,.card.bye{animation-name:slide-d!important}}
