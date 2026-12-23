@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Quick texts</title><style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#fff;color:#10142c;font:17px/1.45 system-ui,sans-serif}h1,h2,p{margin:0}
+.w{max-width:560px;margin:0 auto;padding:18px 16px 60px}h1{font-size:24px;font-weight:900;letter-spacing:-.02em}#n{color:#5b6078;margin:4px 0 14px}#n b{color:#10142c}
+.bar{height:10px;border-radius:9px;background:#e4e7f3;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:#0b6b3a}
+.card{background:#ffe68a;border-radius:14px;padding:20px}h2{font-size:clamp(28px,8vw,40px);line-height:1.05;font-weight:900;letter-spacing:-.03em;overflow-wrap:anywhere}.p{font-size:23px;font-weight:800;margin-top:8px}.s{font-weight:600;margin-top:4px}
+.go{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:76px;margin-top:16px;padding:10px 16px;border:0;border-radius:16px;font:800 21px/1.2 system-ui,sans-serif;text-decoration:none;background:#1f3fd6;color:#fff;cursor:pointer}.go.ok{background:#0b6b3a}
+.r{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.r button,.r a{flex:1 1 40%;min-height:50px;display:flex;align-items:center;justify-content:center;border:1.5px solid #c9cede;border-radius:12px;background:#fff;color:#10142c;font:700 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef1ff;border-radius:4px 18px 18px 18px;padding:15px 17px;font-size:16px}.msg{background:#eef1ff;border-radius:12px;padding:13px 15px;margin-bottom:14px;font-weight:600}:focus-visible{outline:3px solid #10142c;outline-offset:2px}
+</style></head><body><div class="w"><h1>Quick texts</h1><p id="n"></p><div class="bar"><i id="b" style="width:0"></i></div><p id="m" class="msg" role="status">Loading.</p><section id="o"></section></div><script>{
+const $=s=>document.querySelector(s),K='quick-texts-1',SB=/android/i.test(navigator.userAgent)?'?body=':'?&body=';let L=[],S={},open='';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},say=t=>{$('#m').textContent=t||'';$('#m').hidden=!t};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(K)||'{}');S=d.s||{};open=d.o||''}catch(e){}},keep=()=>{try{localStorage.setItem(K,JSON.stringify({s:S,o:open}));return true}catch(e){say('Your browser is not saving who you texted. Stop and tell Claude.');return false}};
+const href=l=>'sms:'+l.m+SB+encodeURIComponent(l.x),left=()=>L.filter(l=>!S[l.m]),mark=(l,v)=>{load();S[l.m]=v;open='';return keep()};
+const btn=(t,f)=>{const b=el('button','',t);b.type='button';b.onclick=f;return b},lnk=(c,t,l,f)=>{const a=el('a',c,t);a.href=href(l);a.onclick=e=>{if(f&&!f())return e.preventDefault();open=l.m;keep();setTimeout(draw,600)};return a};
+const draw=()=>{const A=left(),real=L.filter(l=>!l.me),n=real.filter(l=>S[l.m]==='sent').length,o=$('#o');o.replaceChildren();
+ $('#n').replaceChildren(el('b','',n+' sent'),' of '+real.length);$('#b').style.width=(real.length?100*(real.length-real.filter(l=>!S[l.m]).length)/real.length:0)+'%';
+ const l=A[0];if(!l){const sk=real.filter(x=>S[x.m]==='skip');const c=el('div','card');c.append(el('h2','','All done'),el('p','s',n+' sent'+(sk.length?', skipped: '+sk.map(x=>x.n).join(', '):'')+'. Tell Claude so nobody gets a second text.'));o.append(c);return}
+ const nx=A[1],on=open===l.m,c=el('div','card');c.append(el('h2','',l.n),el('p','p',l.m.replace(/(\d{4})(\d{3})/,'$1 $2 ')));
+ if(l.me)c.append(el('p','s',on?'Did it arrive, from the right number, with both links opening? If not, stop here.':'Test first. This one only goes to you.'));
+ if(on){if(l.me){const b=el('button','go ok','It arrived, start for real');b.onclick=()=>{mark(l,'sent');draw();scrollTo(0,0)};c.append(b)}
+  else if(nx)c.append(lnk('go ok','Sent. Open '+nx.n,nx,()=>{const k=mark(l,'sent');scrollTo(0,0);return k}));else{const b=el('button','go ok','Sent. That was the last one');b.onclick=()=>{mark(l,'sent');draw()};c.append(b)}}
+ else c.append(lnk('go',l.me?'Text yourself':'Open the text',l));o.append(c);
+ const r=el('div','r');if(on){const a=lnk('','Open it again',l);r.append(a);if(!l.me)r.append(btn('Sent, stop for now',()=>{mark(l,'sent');draw();scrollTo(0,0)}))}
+ if(!l.me)r.append(btn('Skip them',()=>{mark(l,'skip');draw();scrollTo(0,0)}));const cp=btn('Copy text',()=>navigator.clipboard.writeText(l.x).then(()=>cp.textContent='Copied',()=>say('Press and hold the text to copy it.')));r.append(cp);o.append(r,el('div','tx',l.x))};
+const start=async()=>{load();try{const b=Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ const d=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+ L=d.l.filter(l=>/^04\d{8}$/.test(l[0])).map(([m,n,x,me])=>({m,n,x,me}));if(!L.length)throw 1}catch(e){return say('This page needs the full link from Claude. Open it from the chat.')}
+ const h=new Date().getHours()+new Date().getMinutes()/60;say(h>=20.5||h<8?'It is late for work texts. Test on yourself now, then do the rest from 9am.':'');draw()};
+addEventListener('hashchange',start);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&L.length){load();draw()}});start();
+}</script></body></html>
