@@ -2,6 +2,13 @@
  "hold": false,
  "posts": [
   {
+   "id": "day-metal",
+   "video": "day-metal.mp4",
+   "title": "I'm making an app for every trade. Day 1: the welder",
+   "text": "A customer emails a cut list. The app works out the metres and the price, turns it into a job, puts it in the week and tells you who still owes you.\n\nThis is a working sample with made up names. What trade should I do next? Comment it.\n\nI'm Kavin, I build apps and websites for small businesses in Western Sydney.\nSee what I do: https://kaviii10.github.io/knock-off/mine.html\n\n#welding #smallbusiness #tradies",
+   "from": "2026-12-24T01:00:00Z"
+  },
+  {
    "id": "make",
    "video": "ad-make.mp4",
    "title": "How many times did you write that order?",
