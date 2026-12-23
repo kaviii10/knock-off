@@ -1,47 +1,89 @@
 {
- "hold": false,
+ "hold": true,
  "posts": [
   {
    "id": "day-metal",
    "video": "day-metal.mp4",
    "title": "I'm making an app for every trade. Day 1: the welder",
    "text": "A customer emails a cut list. The app works out the metres and the price, turns it into a job, puts it in the week and tells you who still owes you.\n\nThis is a working sample with made up names. What trade should I do next? Comment it.\n\nI'm Kavin, I build apps and websites for small businesses in Western Sydney.\nSee what I do: https://kaviii10.github.io/knock-off/mine.html\n\n#welding #smallbusiness #tradies",
-   "from": "2026-12-24T01:00:00Z"
+   "from": "2026-12-24T01:00:00Z",
+   "len": 17,
+   "beats": [
+    [
+     0,
+     "I’m making an app for every trade"
+    ],
+    [
+     2.1,
+     "A customer emails a cut list"
+    ],
+    [
+     4.9,
+     "The app adds it up"
+    ],
+    [
+     7.7,
+     "One tap, it’s a job"
+    ],
+    [
+     9.4,
+     "Your week, sorted"
+    ],
+    [
+     11.1,
+     "Then just ask who owes you"
+    ],
+    [
+     13.6,
+     "What trade is next"
+    ]
+   ],
+   "made": "app screens, big captions, 112 beat, 6 scenes"
   },
   {
    "id": "make",
    "video": "ad-make.mp4",
    "title": "How many times did you write that order?",
    "text": "Notebook, docket, invoice, then again to see who owes you. Write the order once on your phone and the rest fills itself in.\n\nRun a workshop? Comment your business name and I'll send you a sample with your name on it, free.\n\nI'm Kavin, I build apps and websites for small businesses in Western Sydney.\nSee what I do: https://kaviii10.github.io/knock-off/mine.html\n\n#workshop #smallbusiness #sydney",
-   "from": "2026-12-24T01:00:00Z"
+   "from": "2026-12-24T01:00:00Z",
+   "len": 18,
+   "made": "photo then notes piling up then phone, no sound"
   },
   {
    "id": "car",
    "video": "ad-car.mp4",
    "title": "How many times did you write that job?",
    "text": "Job card, invoice, the text to say it's ready, then who still owes you. Write the job once and the rest fills itself in.\n\nRun a mechanic shop? Comment your business name and I'll send you a sample with your name on it, free.\n\nI'm Kavin, I build apps and websites for small businesses in Western Sydney.\nSee what I do: https://kaviii10.github.io/knock-off/mine.html\n\n#mechanic #smallbusiness #sydney",
-   "from": "2026-12-24T01:00:00Z"
+   "from": "2026-12-24T01:00:00Z",
+   "len": 18,
+   "made": "photo then notes piling up then phone, no sound"
   },
   {
    "id": "food",
    "video": "ad-food.mp4",
    "title": "How many times did you write that catering order?",
    "text": "Order pad, kitchen ticket, invoice, then who owes you. Write it once and the rest fills itself in.\n\nGot a cafe or do catering? Comment your business name and I'll send you a sample with your name on it, free.\n\nI'm Kavin, I build apps and websites for small businesses in Western Sydney.\nSee what I do: https://kaviii10.github.io/knock-off/mine.html\n\n#cafe #catering #smallbusiness",
-   "from": "2026-12-24T01:00:00Z"
+   "from": "2026-12-24T01:00:00Z",
+   "len": 18,
+   "made": "photo then notes piling up then phone, no sound"
   },
   {
    "id": "hair",
    "video": "ad-hair.mp4",
    "title": "How many times did you write that booking?",
    "text": "The diary, the text to confirm, the reminder, then the takings. Write it once and the rest fills itself in.\n\nRun a barber shop or salon? Comment your business name and I'll send you a sample with your name on it, free.\n\nI'm Kavin, I build apps and websites for small businesses in Western Sydney.\nSee what I do: https://kaviii10.github.io/knock-off/mine.html\n\n#barber #salon #smallbusiness",
-   "from": "2026-12-24T01:00:00Z"
+   "from": "2026-12-24T01:00:00Z",
+   "len": 18,
+   "made": "photo then notes piling up then phone, no sound"
   },
   {
    "id": "gym",
    "video": "ad-gym.mp4",
    "title": "How many times did you write down that new member?",
    "text": "Sign up form, member list, the fee message, then who hasn't paid. Write it once and the rest fills itself in.\n\nRun a local gym? Comment your business name and I'll send you a sample with your name on it, free.\n\nI'm Kavin, I build apps and websites for small businesses in Western Sydney.\nSee what I do: https://kaviii10.github.io/knock-off/mine.html\n\n#gym #martialarts #smallbusiness",
-   "from": "2026-12-24T01:00:00Z"
+   "from": "2026-12-24T01:00:00Z",
+   "len": 18,
+   "made": "photo then notes piling up then phone, no sound"
   }
  ]
 }
