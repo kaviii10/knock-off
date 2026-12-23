@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knock off when the job is done</title>
+<meta name="claude:search" content="A pitch page for an order book app made for small workshops and suppliers. It shows a desk of dockets clearing into a phone, a working business screen with email, jobs, finance and upkeep, times one order done on paper against one done on the phone, compares the same day for a boss and a worker, works out the hours in a year, and has a working demo that reads a pasted order message. Names and amounts are samples.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css"></head><body>
+<header class="hero" id="top">
+  <div class="film"><picture><source id="sv" media="(max-aspect-ratio:4/5)" srcset="night-v.jpg"><img id="still" src="night.jpg" alt="A workshop desk at ten past nine at night, covered in dockets and unpaid invoices"></picture><video id="vid" muted playsinline preload="auto" aria-hidden="true"></video></div>
+  <div class="heroin">
+    <h1>Knock off when<br>the job is done</h1>
+    <p>Emails, orders, invoices and who still owes you. One place, built around <span class="biz0">your business</span>.</p>
+    <form id="mine" autocomplete="off"><label for="bn">Your business name</label><div><input id="bn" maxlength="40" placeholder="Smith Joinery"><button>Make it mine</button></div><small id="mined">Type it once. This whole page becomes yours.</small></form>
+    <div class="tr" id="tr" role="group" aria-label="What do you do?"></div>
+  </div>
+  <div class="herofoot"><div class="ab" role="group" aria-label="See the desk"><button data-t="n" aria-pressed="true">9:10 pm, on paper</button><button data-t="d" aria-pressed="false">5:05 pm, on the phone</button></div><small>Visualisation</small></div>
+</header>
+<main>
+<section class="crm" id="crm">
+  <div class="in"><div class="top2"><h2>Your whole business<br>on one screen</h2><p>Emails, jobs, money and upkeep in one place, on the computer and on your phone. This one works. Click anything.</p></div>
+  <div class="tour" role="group" aria-label="Jump to a part"><button data-g="mail">Turn an email into a job</button><button data-g="money">See who owes you</button><button data-g="jobs">Move a job along</button><button data-g="up">Check the rego</button></div>
+  <div class="stage"><iframe id="crmf" src="crm.html" title="Working sample of the business screen"></iframe>
+  <div class="lock" aria-hidden="true"><b id="lt">5:05</b><span id="ld"></span><div id="nt"></div></div></div>
+  <ul class="ties"><li><b>Outlook</b>We link your own inbox during setup, with your sign in. Your address stays the same.</li><li><b>Finance</b>What came in, what is owed, the GST inside it, and a list your accountant can use.</li><li><b>Upkeep</b>Rego, insurance and machine services show up before they run out.</li><li><b>Looked after</b>Updates, backups and fixes are our job. You just use it.</li></ul></div>
+</section>
+<section class="race" id="race">
+  <div class="in">
+    <div class="top2"><h2>One <span id="un">order</span>.<br>Timed both ways.</h2><p id="intro"></p></div>
+    <div class="lanes">
+      <div class="lane pl"><header><h3>On paper</h3><output id="pt">0:00</output></header><div class="sheets" id="sheets"></div></div>
+      <div class="lane al"><header><h3>On the phone</h3><output id="at">0:00</output></header><ol id="taps"></ol><p class="won" id="won" hidden></p></div>
+    </div>
+    <div class="ctl"><button class="big" id="run">Run it again</button><p>Played at 12 times real speed. Every letter is counted. <a href="#how">How we counted</a></p></div>
+  </div>
+</section>
+<section class="year" id="year">
+  <div class="in"><h2><span id="yd">12</span> working days a year, writing the same thing again</h2>
+  <div class="yg"><div class="dials">
+    <label for="oq"><span><span id="uns">Orders</span> a week</span> <output id="oqv">40</output></label><input type="range" id="oq" min="5" max="150" step="5" value="40">
+    <label for="hr">What an hour of your time is worth <output id="hrv">$60</output></label><input type="range" id="hr" min="26" max="150" step="2" value="60">
+    <p>These are only where we started it. Drag them to match <span class="biz0">your business</span>.</p></div>
+    <dl><div><dt>a week</dt><dd id="yw">2h</dd></div><div><dt>a year, over 48 weeks</dt><dd id="yh">96h</dd></div><div><dt>worth of your time</dt><dd id="ym">$5,700</dd></div></dl></div>
+  <div class="pads" id="pads" aria-hidden="true"></div><p class="cap">Each sheet is one full eight hour day.</p></div>
+</section>
+<section class="two" id="day">
+  <div class="in"><div class="top2"><h2>Same Tuesday.<br>Boss and <span id="wk">worker</span>.</h2><div class="sw" role="group" aria-label="Choose a day"><button data-d="p" aria-pressed="true">On paper</button><button data-d="a" aria-pressed="false">With the order book</button></div></div>
+  <div class="days" id="days"></div><p class="cap">A made up Tuesday, using things the app really does.</p></div>
+</section>
+<section class="try" id="try">
+  <div class="in tg"><div class="say"><h2>Paste a real order.<br>Watch it fill itself in.</h2>
+    <p>Copy the last order someone texted you and drop it in here. It picks out the item, how many, the size, the day and the site. You check it and save.</p>
+    <textarea id="mg" maxlength="600" aria-label="An order message"></textarea>
+    <div class="ex"><button data-x="0">Benchtops</button><button data-x="1">Plasterboard</button><button data-x="2">Sand</button><button data-x="3">Bread</button></div>
+    <button class="big y" id="send">Put it in the phone</button>
+    <ol class="nx" id="nx"><li><button data-s="1">See the docket</button></li><li><button data-s="2">Make the invoice</button></li><li><button data-s="3">Remind a late payer</button></li><li><button data-s="4">Mark it paid</button></li></ol>
+    <p class="fine">It reads your message on this page. Nothing is sent to us or anyone else.</p></div>
+    <div class="ph"><iframe id="app" src="app.html#embed" title="Working demo of the order book"></iframe></div>
+  </div>
+  <div class="in keep" id="keep" hidden><div><h3>That docket is yours. Keep it.</h3><p>Print it and use it today, even if we never talk.</p><button class="big y" id="pr">Print the docket</button><button class="big o" id="cp">Copy as text</button><span id="cpd" role="status"></span></div><article class="slip" id="slip"></article></div>
+</section>
+<section class="paid" id="paid">
+  <div class="in pg"><div><h2>The average small business gets paid <em>6.9 days late</em></h2><p>That is Xero's number for Australia, September quarter 2026. People waited 24.3 days for their money. Xero also puts the cost of late payments at $15,257 a year for the average small business.</p><p>The app can't make anyone pay. It makes sure you know on day one, with the message already written.</p></div>
+  <ol class="late" aria-label="How it handles a late bill"><li><b>Day 0</b><span>The bill is due. You see it on Today.</span></li><li><b>Day 1</b><span>It turns red and shows who, how much and how late.</span></li><li><b>One tap</b><span>The reminder is written. You read it and press send.</span></li><li><b>Money lands</b><span>You check your bank and mark it paid. Only you can.</span></li></ol></div>
+</section>
+<section class="hire" id="hire">
+  <div class="in"><h2>Hiring someone, or the order book?</h2><p class="ld">A good person beats an app at plenty of things. Here is the honest split.</p>
+  <div class="hg" role="table" aria-label="Comparison"><div role="row" class="hh"><span role="columnheader"></span><span role="columnheader">Full time office help</span><span role="columnheader">The order book</span></div>
+  <div role="row"><b role="rowheader">Cost</b><span role="cell">From $1,004.90 a week, before super</span><span role="cell">Less than one day of that wage a week</span></div>
+  <div role="row"><b role="rowheader">Answers the phone</b><span role="cell">Yes</span><span role="cell">No</span></div>
+  <div role="row"><b role="rowheader">Writes the paperwork from one entry</b><span role="cell">Types each one</span><span role="cell">Yes</span></div>
+  <div role="row"><b role="rowheader">Knows who is late at 9 at night</b><span role="cell">Ask in the morning</span><span role="cell">Yes</span></div>
+  <div role="row"><b role="rowheader">Calms down an angry customer</b><span role="cell">Yes</span><span role="cell">No, that is still you</span></div>
+  <div role="row"><b role="rowheader">If you already have someone</b><span role="cell">They stop copying things out</span><span role="cell">It gives them those hours back</span></div></div>
+  <p class="cap">Wage: national minimum for a full time adult from 1 July 2026, Fair Work Ombudsman.</p></div>
+</section>
+<section class="how" id="how"><div class="in"><h2>How we counted</h2><div class="hw"><div><h3>What we timed</h3><p>We counted the letters in one sample. Handwriting is 68 letters a minute, the adult average for copying. Phone typing is 36.2 words a minute, from a study of 37,370 people. Text messages are timed as typing.</p><p>Each tap on the phone is 2.45 seconds, which is time to think plus time to reach. We added 10 seconds to check the order before saving.</p></div><div><h3>What we left out</h3><p>Looking for the book. Driving back for it. Ringing around to ask what is ready. Working out who paid. Chasing late bills.</p><p>We can't measure those for you, so they are not in the number. If they happen to you, your real number is bigger.</p></div><div><h3>Where the numbers come from</h3><p><a href="https://www.xero.com/au/resources/small-business-insights/latest-australia/" rel="noopener">Xero Small Business Insights</a><br><a href="https://www.xero.com/au/guides/late-payment-small-business-australia/" rel="noopener">Xero, cost of late payments</a><br><a href="https://en.wikipedia.org/wiki/Words_per_minute" rel="noopener">Handwriting speed</a><br><a href="https://userinterfaces.aalto.fi/typing37k/" rel="noopener">Aalto University typing study</a><br><a href="https://en.wikipedia.org/wiki/Keystroke-level_model" rel="noopener">Time per tap</a><br><a href="https://www.fairwork.gov.au/pay-and-wages/minimum-wages" rel="noopener">Fair Work minimum wages</a></p></div></div></div></section>
+<section class="end"><img src="day.jpg" alt="The same desk at five past five with the sun coming in, clear except for a phone, a cup and a pen" loading="lazy"><div class="in"><h2 id="cta">Send me one docket from last week</h2><p>I'll put it through the app with <span class="biz0">your business</span> on top and show you on your own phone. Ten minutes. If it doesn't save you time, don't buy it.</p><p class="rep">Just reply to the message this link came in.</p></div></section>
+</main><script src="trades.js"></script><script src="page.js"></script></body></html>
